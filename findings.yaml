@@ -41,22 +41,22 @@ tracking:
   experiment_name: "G095_MP041"
   best_run_id: "3cfea4342a22433fa2b2782465a16fd2"        # the MLflow run id of your v1 model
   registered_model_name: "G095_MP041_Fare_Model"
-  champion_version: 1
+  champion_version: 2
 
 monitoring:
   psi:                     # cleaned train.csv vs later.csv, 10 bins
-    distance_km: null
-    wait_min: null
-    passengers: null
-    hour: null
-    luggage_bags: null
-    fuel_price_rs: null
-  most_drifted_feature: null
+    distance_km: 0.0494
+    wait_min: 4.5900
+    passengers: 0.0027
+    hour: 0.0372
+    luggage_bags: 0.0019
+    fuel_price_rs: 0.0887
+  most_drifted_feature: "wait_min"
   mae_by_group:            # v1 on later.csv, per value of zone
-    'Station Area': null
-    'Market': null
-    'Outskirts': null
-  worst_served_group: null
-  mae_v1_on_check: null    # v1 on the last 30% of later.csv (by date)
-  mae_v2_on_check: null    # v2 on the same rows
-  decision: null           # promote or keep
+    'Station Area': 30.3852
+    'Market': 30.7417
+    'Outskirts': 106.1297
+  worst_served_group: "Outskirts"
+  mae_v1_on_check: 54.2172    # v1 on the last 30% of later.csv (by date)
+  mae_v2_on_check: 31.8311    # v2 on the same rows
+  decision: "promote"           # promote or keep

@@ -1,0 +1,9 @@
+{
+  "mae_v1": 54.2172,
+  "mae_v2": 31.8311,
+  "improvement_pct": 41.29,
+  "threshold_pct": 5.0,
+  "decision": "promote",
+  "champion_version_after": 2,
+  "timestamp": "2026-11-28T18:33:42.605814+00:00"
+}

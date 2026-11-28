@@ -1,0 +1,8 @@
+column,psi,label
+wait_min,4.590018,major
+fare_rs,0.850817,major
+fuel_price_rs,0.088728,stable
+distance_km,0.049443,stable
+hour,0.037166,stable
+passengers,0.002657,stable
+luggage_bags,0.001894,stable

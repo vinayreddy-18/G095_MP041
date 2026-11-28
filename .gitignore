@@ -225,3 +225,4 @@ data/processed/*.csv
 
 # MLflow artifacts
 mlruns/
+mlflow.db.bak*
