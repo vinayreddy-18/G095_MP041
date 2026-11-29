@@ -55,7 +55,7 @@ def clean_train(df: pd.DataFrame) -> pd.DataFrame:
 
 if __name__ == "__main__":
     # Read original dataset
-    raw = pd.read_csv("data/train.csv")
+    raw = pd.read_csv("data/raw/train.csv")
     print("Original rows:", len(raw))
 
     df = clean_train(raw)

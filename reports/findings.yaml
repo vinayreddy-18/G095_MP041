@@ -39,7 +39,7 @@ data_issues:
 
 tracking:
   experiment_name: "G095_MP041"
-  best_run_id: "3cfea4342a22433fa2b2782465a16fd2"        # the MLflow run id of your v1 model
+  best_run_id: "b7971ddfea0b4d91b3dffccd7f83eba1"        # the MLflow run id of your v1 model
   registered_model_name: "G095_MP041_Fare_Model"
   champion_version: 2
 

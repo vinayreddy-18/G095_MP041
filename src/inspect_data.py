@@ -1,6 +1,6 @@
 import pandas as pd
 
-df = pd.read_csv("data/train.csv")
+df = pd.read_csv("data/raw/train.csv")
 
 print("Dataset Shape:", df.shape)
 print("\nColumn Names:")
@@ -17,7 +17,7 @@ print(df.describe(include="all"))
 
 # Check 1: Data leakage
 print("\n1. DATA LEAKAGE")
-holdout = pd.read_csv("data/holdout_features.csv")
+holdout = pd.read_csv("data/raw/holdout_features.csv")
 print("Columns missing from holdout:")
 print(set(df.columns) - set(holdout.columns))
 

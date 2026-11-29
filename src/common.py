@@ -11,6 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pandas as pd
+from src.config import PARAMS
 
 from src.clean_data import clean_train
 
@@ -37,11 +38,11 @@ TARGET: str = "fare_rs"
 CATEGORICAL_FEATURES: list[str] = ["booking", "zone"]
 
 # Default file paths (relative to the project root)
-TRAIN_CSV: str = "data/train.csv"
-LATER_CSV: str = "data/later.csv"
-HOLDOUT_CSV: str = "data/holdout_features.csv"
-MLFLOW_TRACKING_URI: str = "sqlite:///mlflow.db"
-REGISTERED_MODEL_NAME: str = "G095_MP041_Fare_Model"
+TRAIN_CSV: str = PARAMS["paths"]["train"]
+LATER_CSV: str = PARAMS["paths"]["later"]
+HOLDOUT_CSV: str = PARAMS["paths"]["holdout"]
+MLFLOW_TRACKING_URI: str = PARAMS["mlflow"]["tracking_uri"]
+REGISTERED_MODEL_NAME: str = PARAMS["mlflow"]["registered_model_name"]
 
 
 # ---------------------------------------------------------------------------

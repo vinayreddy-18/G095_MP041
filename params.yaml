@@ -1,0 +1,26 @@
+project:
+  group_id: G095
+  problem_id: MP041
+  experiment_name: G095_MP041
+
+paths:
+  train: data/raw/train.csv
+  later: data/raw/later.csv
+  holdout: data/raw/holdout_features.csv
+  cleaned_train: data/processed/train_clean.csv
+  model: models/model.joblib
+  findings: reports/findings.yaml
+
+model:
+  type: RandomForestRegressor
+  n_estimators: 100
+  random_state: 42
+  test_size: 0.2
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  registered_model_name: G095_MP041_Fare_Model
+
+monitoring:
+  psi_bins: 10
+  promotion_threshold: 0.05

@@ -89,8 +89,8 @@ def _label(value: float) -> str:
 
 
 def run_drift(
-    train_path: str = "data/train.csv",
-    later_path: str = "data/later.csv",
+    train_path: str = "data/raw/train.csv",
+    later_path: str = "data/raw/later.csv",
     output_path: str = "reports/psi.csv",
     bins: int = 10,
 ) -> pd.DataFrame:

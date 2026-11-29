@@ -1,3 +1,4 @@
+from src.config import PARAMS
 import pandas as pd
 import hashlib
 import mlflow
@@ -11,7 +12,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error
 # Load cleaned dataset
-df = pd.read_csv("data/processed/train_clean.csv")
+df = pd.read_csv(PARAMS["paths"]["cleaned_train"])
 
 # Select input features
 features = [
@@ -30,7 +31,7 @@ y = df["fare_rs"]
 
 # Split data into training and validation sets
 X_train, X_val, y_train, y_val = train_test_split(
-    X, y, test_size=0.2, random_state=42
+    X, y, test_size=PARAMS["model"]["test_size"], random_state=PARAMS["model"]["random_state"]
 )
 
 print("Training rows:", len(X_train))
@@ -54,8 +55,8 @@ preprocessor = ColumnTransformer(
 model = Pipeline([
     ("preprocessor", preprocessor),
     ("regressor", RandomForestRegressor(
-        n_estimators=100,
-        random_state=42
+        n_estimators=PARAMS["model"]["n_estimators"],
+        random_state=PARAMS["model"]["random_state"]
     ))
 ])
 
@@ -70,19 +71,19 @@ mae = mean_absolute_error(y_val, predictions)
 
 print("Validation MAE:", round(mae, 2))
 # Set up MLflow tracking
-mlflow.set_tracking_uri("sqlite:///mlflow.db")
-mlflow.set_experiment("G095_MP041")
+mlflow.set_tracking_uri(PARAMS["mlflow"]["tracking_uri"])
+mlflow.set_experiment(PARAMS["project"]["experiment_name"])
 
 # Calculate SHA-256 of original dataset
-with open("data/train.csv", "rb") as f:
+with open(PARAMS["paths"]["train"], "rb") as f:
     data_hash = hashlib.sha256(f.read()).hexdigest()
 
 # Record baseline model experiment
 # Log and register the best model
 with mlflow.start_run(run_name="RandomForest_100_v1"):
     mlflow.log_param("data_sha256", data_hash)
-    mlflow.log_param("n_estimators", 100)
-    mlflow.log_param("random_state", 42)
+    mlflow.log_param("n_estimators", PARAMS["model"]["n_estimators"])
+    mlflow.log_param("random_state", PARAMS["model"]["random_state"])
     mlflow.log_metric("validation_mae", mae)
 
     model_info = mlflow.sklearn.log_model(

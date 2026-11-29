@@ -49,7 +49,7 @@ from src.common import (
 N_ESTIMATORS = 100
 RANDOM_STATE = 42
 TEST_SIZE = 0.2
-TRAIN_CSV_PATH = "data/train.csv"
+TRAIN_CSV_PATH = "data/raw/train.csv"
 MODEL_JOBLIB_PATH = Path("models/model.joblib")
 MLFLOW_DB_BAK = Path("mlflow.db.bak")
 MLFLOW_DB = Path("mlflow.db")

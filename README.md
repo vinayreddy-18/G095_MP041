@@ -14,3 +14,20 @@ python -m src.promote
 python -m src.predict_holdout
 python -m src.fill_findings
 ```
+## Group Details
+
+- Group ID: G095
+- Problem ID: MP041
+- Problem: Auto-Rickshaw Fare Prediction (Indore)
+- Course: SCSE3040 - MLOps
+- Batch: 61
+- Faculty: Dr. Gaurav Tripathi
+
+## Team Members
+
+| Enrolment Number | Name |
+| --- | --- |
+| S24CSEU0251 | Yasharth Nagda |
+| S24CSEU2047 | Pavan Tyagi |
+| S24CSEU0475 | Sathi Vinay Reddy |
+| S24CSEU0634 | Anmol Tyagi |

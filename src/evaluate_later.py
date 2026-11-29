@@ -40,7 +40,7 @@ MODEL_VERSION = 1  # explicit v1; falls back to @champion if it also points here
 # ---------------------------------------------------------------------------
 
 def run_evaluate_later(
-    later_path: str = "data/later.csv",
+    later_path: str = "data/raw/later.csv",
     output_path: str = "reports/v1_mae_by_zone.csv",
 ) -> pd.DataFrame:
     """Load v1 from the registry, predict on later.csv, compute MAE by zone.

@@ -34,7 +34,7 @@ def _replace_yaml_scalar(text: str, key: str, value_str: str) -> str:
 
 
 def run_fill_findings(
-    findings_path: str = "findings.yaml",
+    findings_path: str = "reports/findings.yaml",
     psi_path: str = "reports/psi.csv",
     mae_zone_path: str = "reports/v1_mae_by_zone.csv",
     retrain_path: str = "reports/retrain_comparison.json",
