@@ -8,3 +8,5 @@ joblib==1.5.1
 pytest==9.1.1
 httpx==0.28.1
 PyYAML==6.0.2
+mlflow==3.16.1
+dvc==3.67.1
